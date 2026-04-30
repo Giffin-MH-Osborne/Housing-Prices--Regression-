@@ -23,9 +23,7 @@ def read_data(pathname: str, training = False):
     if(training):
         train_df, target_df = df.iloc[:,:-1], df.iloc[:,-1:]
         return train_df, target_df
-    return df
-
-    
+    return df   
 
 def preprocess_data(df: pd.DataFrame, training = False):
     global null_rows, enc
@@ -125,4 +123,4 @@ if __name__ == "__main__":
     test_target_df = test_target_df.astype({"Id": "Int32"})
 
     #Write the data to a csv for submission
-    test_target_df.to_csv('data/output.csv', index=False)
+    test_target_df.to_csv('data/one_hot_output.csv', index=False)
